@@ -1,8 +1,8 @@
-import React, { useRef } from "react";
-import ScrollTrigger from "gsap/ScrollTrigger";
-import styled, { css } from "styled-components";
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+import React, { useRef } from 'react';
+import ScrollTrigger from 'gsap/ScrollTrigger';
+import styled, { css } from 'styled-components';
+import { useGSAP } from '@gsap/react';
+import gsap from 'gsap';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -36,20 +36,20 @@ const Box = styled.div`
       top: 800px;
     `}
 
-    ${(props) =>
-      props.$orange &&
-      css`
-        background-color: orange;
-        top: 1000px;
-        z-index: 2;
-      `}
+  ${(props) =>
+    props.$orange &&
+    css`
+      background-color: orange;
+      top: 1000px;
+      z-index: 2;
+    `}
 
-    ${(props) =>
-      props.$ghost &&
-      css`
-        top: 1000px;
-        background-color: #444;
-      `}
+  ${(props) =>
+    props.$ghost &&
+    css`
+      top: 1000px;
+      background-color: #444;
+    `}
 `;
 
 const Line = styled.div`
@@ -89,50 +89,51 @@ const ScrollTrig = () => {
   useGSAP(() => {
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: ".b",
-        start: "top bottom",
-        end: "bottom top",
+        trigger: '.b',
+        start: 'top bottom',
+        end: 'bottom top',
         scrub: true,
         markers: true,
-        id: "scrub",
+        id: 'scrub',
       },
     });
-    tl.to(".b", {
+
+    tl.to('.b', {
       duration: 1,
       x: 400,
       rotation: 360,
-    }).to(".b", {
+    }).to('.b', {
       duration: 2,
       scale: 2,
     });
 
     //tween 이나 timeline을 ScrollTrigger에 나중에 붙일 수도 있다.
-    const anim = gsap.to(".c", {
+    const anim = gsap.to('.c', {
       x: 400,
       rotation: 360,
       duratoin: 3,
     });
     ScrollTrigger.create({
-      trigger: ".c",
+      trigger: '.c',
       animation: anim,
       markers: true,
-      start: "top center",
-      end: "top 100px",
-      toggleClass: "active",
+      start: 'top center',
+      end: 'top 100px',
+      toggleClass: 'active',
       pin: true,
       scrub: 1,
     });
 
-    const ghostAnim = gsap.to(".ghost", {
+    const ghostAnim = gsap.to('.ghost', {
       x: 400,
       rotation: 360,
       duration: 3,
     });
     ScrollTrigger.create({
-      trigger: ".ghost",
+      trigger: '.ghost',
       animation: ghostAnim,
-      start: "top center",
-      end: "top 100px",
+      start: 'top center',
+      end: 'top 100px',
       pin: true,
       scrub: 4,
     });
