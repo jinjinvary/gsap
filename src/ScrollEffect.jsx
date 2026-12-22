@@ -81,7 +81,7 @@ const LandBlock = styled.div`
     //원했던 위치는 일단 맞으니까 넘어가겠음
     width: 18rem;
     height: 1px;
-    background: black;
+    background: #ededed;
   }
   & .font-line:nth-of-type(2) {
     /* top: 6rem; */
