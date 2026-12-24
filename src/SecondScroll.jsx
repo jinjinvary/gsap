@@ -48,7 +48,7 @@ const SecondScroll = () => {
           start: 'top top',
           end: () => `+=${hContainer.scrollWidth - Container.clientWidth - 16}`,
           scrub: true,
-          pin: horizontalRef.current,
+          pin: horizontalRef.current, //true
           invalidateOnRefresh: true,
           markers: true,
         },
@@ -67,9 +67,12 @@ const SecondScroll = () => {
       });
       tl.to(img, {
         y: () => -(img.offsetHeight - container.clientHeight),
+        //지금 보이는 부분에서 시작하여 안 보이는 부분까지 진행
+        //해당 수치만큼 위로 올린다는 의미임
       }).fromTo(
         text2Ref.current,
         { y: () => -container.clientHeight * 0.2 },
+        //해당 수치만큼 위에서 아래로 글자가 움직임. 글자는 천천히 움직이는 것처럼 보임
         { y: 0 },
         0,
       );
